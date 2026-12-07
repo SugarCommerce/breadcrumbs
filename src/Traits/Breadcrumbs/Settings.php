@@ -16,6 +16,8 @@ namespace SugarCommerce\Breadcrumbs\Traits\Breadcrumbs;
  * The trail's markup settings: separator, label, classes, icons and stylesheet.
  *
  * Part of Breadcrumbs: only the class uses it.
+ *
+ * @since 1.0.0
  */
 trait Settings {
 
@@ -26,6 +28,7 @@ trait Settings {
 	 *                          entities work, so never pass untrusted input here.
 	 *
 	 * @return static Self for chaining.
+	 * @since 1.0.0
 	 */
 	public function separator( string $separator ): static {
 		$this->separator = $separator;
@@ -39,6 +42,7 @@ trait Settings {
 	 * @param string $label The ARIA label.
 	 *
 	 * @return static Self for chaining.
+	 * @since 1.0.0
 	 */
 	public function aria_label( string $label ): static {
 		$this->aria_label = $label;
@@ -52,6 +56,7 @@ trait Settings {
 	 * @param string $name The CSS class.
 	 *
 	 * @return static Self for chaining.
+	 * @since 1.0.0
 	 */
 	public function nav_class( string $name ): static {
 		$this->nav_class = $name;
@@ -65,6 +70,7 @@ trait Settings {
 	 * @param string $name The CSS class.
 	 *
 	 * @return static Self for chaining.
+	 * @since 1.0.0
 	 */
 	public function list_class( string $name ): static {
 		$this->list_class = $name;
@@ -78,6 +84,7 @@ trait Settings {
 	 * @param string $name The CSS class.
 	 *
 	 * @return static Self for chaining.
+	 * @since 1.0.0
 	 */
 	public function item_class( string $name ): static {
 		$this->item_class = $name;
@@ -91,6 +98,7 @@ trait Settings {
 	 * @param string $name The CSS class.
 	 *
 	 * @return static Self for chaining.
+	 * @since 1.0.0
 	 */
 	public function separator_class( string $name ): static {
 		$this->separator_class = $name;
@@ -109,6 +117,7 @@ trait Settings {
 	 * @param callable|null $icons fn( string $name, array $args ): string.
 	 *
 	 * @return static Self for chaining.
+	 * @since 1.0.0
 	 */
 	public function icons( ?callable $icons ): static {
 		$this->icons = $icons;
@@ -129,6 +138,7 @@ trait Settings {
 	 * @param bool $load Whether to load it.
 	 *
 	 * @return static Self for chaining.
+	 * @since 1.0.0
 	 */
 	public function stylesheet( bool $load ): static {
 		$this->stylesheet = $load;
@@ -142,6 +152,7 @@ trait Settings {
 	 * @param string $name The CSS class.
 	 *
 	 * @return static Self for chaining.
+	 * @since 1.0.0
 	 */
 	public function active_class( string $name ): static {
 		$this->active_class = $name;

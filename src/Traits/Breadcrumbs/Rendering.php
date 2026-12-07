@@ -19,6 +19,8 @@ use SugarCommerce\Plugin\Assets;
  * Drawing the trail: each crumb, its separator and icon, and their attributes.
  *
  * Part of Breadcrumbs: only the class uses it.
+ *
+ * @since 1.0.0
  */
 trait Rendering {
 
@@ -29,6 +31,7 @@ trait Rendering {
 	 * and Schema.org BreadcrumbList microdata.
 	 *
 	 * @return string The rendered HTML.
+	 * @since 1.0.0
 	 */
 	public function render(): string {
 		if ( $this->is_empty() ) {
@@ -65,6 +68,7 @@ trait Rendering {
 	 * to have the stylesheet in the head rather than printed late.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public function enqueue(): void {
 		if ( ! function_exists( 'wp_enqueue_style' ) ) {
@@ -84,6 +88,7 @@ trait Rendering {
 	 * Render and echo the breadcrumbs.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public function display(): void {
 		// render() escapes every label, URL, class and attribute it emits, and
@@ -111,6 +116,7 @@ trait Rendering {
 	 * @param bool $active   Whether this is the active/current item.
 	 *
 	 * @return string The rendered list item HTML.
+	 * @since 1.0.0
 	 */
 	protected function render_item( Item $item, int $position, bool $active ): string {
 		$classes = $this->item_class;
@@ -153,6 +159,7 @@ trait Rendering {
 	 * Render the separator element.
 	 *
 	 * @return string The separator HTML.
+	 * @since 1.0.0
 	 */
 	protected function render_separator(): string {
 		return sprintf(
@@ -176,6 +183,7 @@ trait Rendering {
 	 * @param string $icon Icon name or HTML.
 	 *
 	 * @return string The rendered icon HTML.
+	 * @since 1.0.0
 	 */
 	protected function render_icon( string $icon ): string {
 		$value = trim( $icon );
@@ -199,6 +207,7 @@ trait Rendering {
 	 * @param string $value Icon name.
 	 *
 	 * @return string Markup, or '' when there is nothing to draw.
+	 * @since 1.0.0
 	 */
 	private function icon( string $value ): string {
 		if ( str_contains( $value, ':' ) ) {
@@ -237,6 +246,7 @@ trait Rendering {
 	 * @param array $attributes Key/value pairs of attributes.
 	 *
 	 * @return string The attributes string (with leading space if non-empty).
+	 * @since 1.0.0
 	 */
 	protected static function build_attributes( array $attributes ): string {
 		if ( empty( $attributes ) ) {
@@ -272,6 +282,7 @@ trait Rendering {
 	 * @param string $name Raw attribute name.
 	 *
 	 * @return string The name if acceptable, or '' to drop the attribute.
+	 * @since 1.0.0
 	 */
 	protected static function sanitize_attribute_name( string $name ): string {
 		$name = strtolower( trim( $name ) );

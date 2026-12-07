@@ -17,6 +17,8 @@ use Stringable;
 
 /**
  * A single breadcrumb, immutable once made.
+ *
+ * @since 1.0.0
  */
 final readonly class Item implements JsonSerializable, Stringable {
 
@@ -55,6 +57,8 @@ final readonly class Item implements JsonSerializable, Stringable {
 	 * @param string|null $url        Optional URL. Null for the current/active item.
 	 * @param string|null $icon       Optional icon: `set:name`, a Dashicons name, or HTML.
 	 * @param array       $attributes Optional extra HTML attributes.
+	 *
+	 * @since 1.0.0
 	 */
 	public function __construct( string $label, ?string $url = null, ?string $icon = null, array $attributes = [] ) {
 		$this->label      = $label;
@@ -71,6 +75,7 @@ final readonly class Item implements JsonSerializable, Stringable {
 	 * Get the display label.
 	 *
 	 * @return string The label text.
+	 * @since 1.0.0
 	 */
 	public function label(): string {
 		return $this->label;
@@ -80,6 +85,7 @@ final readonly class Item implements JsonSerializable, Stringable {
 	 * Get the URL.
 	 *
 	 * @return string|null The URL or null if this is the current item.
+	 * @since 1.0.0
 	 */
 	public function url(): ?string {
 		return $this->url;
@@ -89,6 +95,7 @@ final readonly class Item implements JsonSerializable, Stringable {
 	 * Get the icon.
 	 *
 	 * @return string|null The icon: `set:name`, a Dashicons name, or HTML.
+	 * @since 1.0.0
 	 */
 	public function icon(): ?string {
 		return $this->icon;
@@ -98,6 +105,7 @@ final readonly class Item implements JsonSerializable, Stringable {
 	 * Get extra HTML attributes.
 	 *
 	 * @return array The attributes array.
+	 * @since 1.0.0
 	 */
 	public function attributes(): array {
 		return $this->attributes;
@@ -107,6 +115,7 @@ final readonly class Item implements JsonSerializable, Stringable {
 	 * Check if this item has a URL (is a link).
 	 *
 	 * @return bool True if the item has a URL.
+	 * @since 1.0.0
 	 */
 	public function is_link(): bool {
 		return $this->url !== null;
@@ -116,6 +125,7 @@ final readonly class Item implements JsonSerializable, Stringable {
 	 * Check if this item has an icon.
 	 *
 	 * @return bool True if the item has an icon.
+	 * @since 1.0.0
 	 */
 	public function has_icon(): bool {
 		return $this->icon !== null;
@@ -129,6 +139,7 @@ final readonly class Item implements JsonSerializable, Stringable {
 	 * Get the item data as an array.
 	 *
 	 * @return array Associative array of item data.
+	 * @since 1.0.0
 	 */
 	public function to_array(): array {
 		return [
@@ -147,6 +158,7 @@ final readonly class Item implements JsonSerializable, Stringable {
 	 * String representation returns the label.
 	 *
 	 * @return string The label text.
+	 * @since 1.0.0
 	 */
 	#[\Override]
 	public function __toString(): string {
@@ -157,6 +169,7 @@ final readonly class Item implements JsonSerializable, Stringable {
 	 * JSON serialization returns the item data array.
 	 *
 	 * @return array Data for JSON encoding.
+	 * @since 1.0.0
 	 */
 	#[\Override]
 	public function jsonSerialize(): array {

@@ -38,6 +38,8 @@ use SugarCommerce\Plugin\Assets;
  * The package's stylesheet lays the trail out in a line, the same in
  * wp-admin and on a theme, and is enqueued by the first trail that renders.
  * `'stylesheet' => false` leaves the look entirely to the caller.
+ *
+ * @since 1.0.0
  */
 class Breadcrumbs implements JsonSerializable, Stringable {
 
@@ -172,6 +174,8 @@ class Breadcrumbs implements JsonSerializable, Stringable {
 	 *                                     `aria_label`, the five classes, `icons`
 	 *                                     (see icons()) and `stylesheet` (see
 	 *                                     stylesheet()).
+	 *
+	 * @since 1.0.0
 	 */
 	public function __construct( array $config = [] ) {
 		$config = array_merge( self::$defaults, $config );
@@ -193,6 +197,7 @@ class Breadcrumbs implements JsonSerializable, Stringable {
 	 * @param array<string, mixed> $config Optional configuration overrides.
 	 *
 	 * @return static New Breadcrumbs instance.
+	 * @since 1.0.0
 	 */
 	public static function create( array $config = [] ): static {
 		return new static( $config );
@@ -210,6 +215,7 @@ class Breadcrumbs implements JsonSerializable, Stringable {
 	 * @param array<string, mixed>             $config Optional configuration overrides.
 	 *
 	 * @return static
+	 * @since 1.0.0
 	 */
 	public static function from( array $items, array $config = [] ): static {
 		return static::create( $config )->add_items( $items );
@@ -235,6 +241,7 @@ class Breadcrumbs implements JsonSerializable, Stringable {
 	 *                                values are escaped.
 	 *
 	 * @return static Self for chaining.
+	 * @since 1.0.0
 	 */
 	public function add( string $label, ?string $url = null, ?string $icon = null, array $attributes = [] ): static {
 		$this->items[] = new Item( $label, $url, $icon, $attributes );
@@ -251,6 +258,7 @@ class Breadcrumbs implements JsonSerializable, Stringable {
 	 *                           HTML (see add()); never pass untrusted input.
 	 *
 	 * @return static Self for chaining.
+	 * @since 1.0.0
 	 */
 	public function add_home( string $label = 'Home', string $url = '/', ?string $icon = null ): static {
 		return $this->add( $label, $url, $icon );
@@ -264,6 +272,7 @@ class Breadcrumbs implements JsonSerializable, Stringable {
 	 *                           HTML (see add()); never pass untrusted input.
 	 *
 	 * @return static Self for chaining.
+	 * @since 1.0.0
 	 */
 	public function add_current( string $label, ?string $icon = null ): static {
 		return $this->add( $label, null, $icon );
@@ -281,6 +290,7 @@ class Breadcrumbs implements JsonSerializable, Stringable {
 	 * @param array $items Array of item definitions.
 	 *
 	 * @return static Self for chaining.
+	 * @since 1.0.0
 	 */
 	public function add_items( array $items ): static {
 		foreach ( $items as $item ) {
@@ -301,6 +311,7 @@ class Breadcrumbs implements JsonSerializable, Stringable {
 	 * Remove all items and start fresh.
 	 *
 	 * @return static Self for chaining.
+	 * @since 1.0.0
 	 */
 	public function reset(): static {
 		$this->items = [];
@@ -320,6 +331,7 @@ class Breadcrumbs implements JsonSerializable, Stringable {
 	 * Get all breadcrumb items.
 	 *
 	 * @return Item[] Array of breadcrumb items.
+	 * @since 1.0.0
 	 */
 	public function items(): array {
 		return $this->items;
@@ -329,6 +341,7 @@ class Breadcrumbs implements JsonSerializable, Stringable {
 	 * Get the number of breadcrumb items.
 	 *
 	 * @return int Item count.
+	 * @since 1.0.0
 	 */
 	public function count(): int {
 		return count( $this->items );
@@ -338,6 +351,7 @@ class Breadcrumbs implements JsonSerializable, Stringable {
 	 * Check if there are any items.
 	 *
 	 * @return bool True if items exist.
+	 * @since 1.0.0
 	 */
 	public function has_items(): bool {
 		return ! empty( $this->items );
@@ -347,6 +361,7 @@ class Breadcrumbs implements JsonSerializable, Stringable {
 	 * Check if the breadcrumbs are empty.
 	 *
 	 * @return bool True if no items exist.
+	 * @since 1.0.0
 	 */
 	public function is_empty(): bool {
 		return empty( $this->items );
@@ -356,6 +371,7 @@ class Breadcrumbs implements JsonSerializable, Stringable {
 	 * Get the first item.
 	 *
 	 * @return Item|null The first item or null.
+	 * @since 1.0.0
 	 */
 	public function first(): ?Item {
 		return $this->items[0] ?? null;
@@ -365,6 +381,7 @@ class Breadcrumbs implements JsonSerializable, Stringable {
 	 * Get the last item.
 	 *
 	 * @return Item|null The last item or null.
+	 * @since 1.0.0
 	 */
 	public function last(): ?Item {
 		$count = count( $this->items );
@@ -384,6 +401,7 @@ class Breadcrumbs implements JsonSerializable, Stringable {
 	 * Get all items as an array.
 	 *
 	 * @return array Array of item data arrays.
+	 * @since 1.0.0
 	 */
 	public function to_array(): array {
 		return array_map( static fn( Item $item ): array => $item->to_array(), $this->items );
@@ -397,6 +415,7 @@ class Breadcrumbs implements JsonSerializable, Stringable {
 	 * String representation returns the rendered HTML.
 	 *
 	 * @return string The rendered breadcrumbs HTML.
+	 * @since 1.0.0
 	 */
 	#[\Override]
 	public function __toString(): string {
@@ -407,6 +426,7 @@ class Breadcrumbs implements JsonSerializable, Stringable {
 	 * JSON serialization returns the items array.
 	 *
 	 * @return array Data for JSON encoding.
+	 * @since 1.0.0
 	 */
 	#[\Override]
 	public function jsonSerialize(): array {
@@ -430,6 +450,7 @@ class Breadcrumbs implements JsonSerializable, Stringable {
 	 *
 	 * @return string `sugarcommerce-breadcrumbs`, or e.g.
 	 *                `myplugin-lib-breadcrumbs` once prefixed.
+	 * @since 1.0.0
 	 */
 	public static function handle(): string {
 		return Assets::handle( __NAMESPACE__, 'breadcrumbs' );
