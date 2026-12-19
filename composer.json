@@ -3,7 +3,7 @@
   "description": "Accessible breadcrumbs with Schema.org markup for WordPress.",
   "type": "library",
   "license": "GPL-2.0-or-later",
-  "homepage": "https://github.com/sugarcommerce/breadcrumbs",
+  "homepage": "https://github.com/SugarCommerce/breadcrumbs",
   "authors": [
     {
       "name": "David Sherlock",
@@ -66,7 +66,7 @@
     "format:check": "phpcs --standard=phpcs-format.xml.dist"
   },
   "support": {
-    "issues": "https://github.com/sugarcommerce/breadcrumbs/issues",
-    "source": "https://github.com/sugarcommerce/breadcrumbs"
+    "issues": "https://github.com/SugarCommerce/breadcrumbs/issues",
+    "source": "https://github.com/SugarCommerce/breadcrumbs"
   }
 }
