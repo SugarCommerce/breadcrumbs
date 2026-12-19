@@ -1,6 +1,6 @@
 {
   "name": "sugarcommerce/breadcrumbs",
-  "description": "A breadcrumb trail search engines can read and screen readers can follow: a labelled nav, the current page marked, and Schema.org microdata.",
+  "description": "Accessible breadcrumbs with Schema.org markup for WordPress.",
   "type": "library",
   "license": "GPL-2.0-or-later",
   "homepage": "https://github.com/sugarcommerce/breadcrumbs",
